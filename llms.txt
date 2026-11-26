@@ -1,0 +1,29 @@
+# Onibex OneConnect — Producer
+
+> A Kafka producer that streams SAP source data into Apache Kafka. Source-available under a dual PolyForm license (Strict 1.0.0 + Free Trial 1.0.0); commercial license available.
+
+Part of the Onibex OneConnect platform. Stack: Java, Spring Boot, Apache Kafka, Confluent client, Eureka, SAP.
+
+## Licensing
+
+- [LICENSE.md](https://github.com/onibex/oneconnect-kafka-producer/blob/main/LICENSE.md): dual PolyForm Strict 1.0.0 / Free Trial 1.0.0 (source-available; not open source)
+- [COMMERCIAL-LICENSE.md](https://github.com/onibex/oneconnect-kafka-producer/blob/main/COMMERCIAL-LICENSE.md): commercial license — contact@onibex.com
+- [THIRD-PARTY-NOTICES.md](https://github.com/onibex/oneconnect-kafka-producer/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses
+
+## Documentation
+
+- [README.md](https://github.com/onibex/oneconnect-kafka-producer/blob/main/README.md): overview and tech stack
+
+## Optional
+
+- Repository: https://github.com/onibex/oneconnect-kafka-producer
+- OneConnect docs: https://github.com/onibex/oneconnect-docs
+- Onibex, LLC: https://onibex.com
+- PolyForm licenses: https://polyformproject.org/
+- Apache Kafka: https://kafka.apache.org/
+- SAP: https://www.sap.com/
+
+Apache Kafka and the Kafka logo are trademarks of the Apache Software Foundation.
+CONFLUENT is a registered trademark of Confluent, Inc.
+SAP and SAP BTP are trademarks of SAP SE.
+Onibex is an independent product and is not endorsed by or affiliated with the Apache Software Foundation, Confluent, Inc., or SAP SE.

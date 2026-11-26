@@ -1,0 +1,25 @@
+image: maven:3-eclipse-temurin-17
+
+definitions:
+  steps:
+    - step: &build-step
+        name: SonarQube analysis
+        caches:
+          - maven
+          - sonar
+        script:
+          - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Data-Engineering00 -Dsonar.projectName='Data-Engineering00'
+  caches:
+    sonar: ~/.sonar
+
+clone:
+  depth: full
+  
+pipelines:
+  # SOC2 (MC.45/MC.102): validar cada PR antes de mergear; no publica imagen
+  pull-requests:
+    '**':
+      - step: *build-step
+  branches:
+    '{master}':
+      - step: *build-step
