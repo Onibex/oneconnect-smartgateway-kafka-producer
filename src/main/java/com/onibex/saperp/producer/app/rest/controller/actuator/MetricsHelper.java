@@ -41,6 +41,14 @@ public class MetricsHelper {
     }
 
     /**
+     * Counts an error for a request that was already counted, e.g. when Kafka rejects
+     * a message after the asynchronous endpoint accepted it. It does not add a request.
+     */
+    public static synchronized void addError(){
+        ++errorCounter;
+    }
+
+    /**
      *
      * @param producerMetric
      * @return

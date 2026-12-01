@@ -47,15 +47,17 @@ public class SapService implements ISapservice {
     }
 
     @Override
-    public void saveData(String data){
+    public boolean saveData(String data){
         String topicName=topicNameProvider();
         kafkaTopicService.createTopic(topicName);
         log.debug("-->Sending record");
         try {
             kafkaProducerService.sendMessageAsync(topicName,this.jsonUtils.convertStringToJson(data).toString());
+            return true;
         } catch (MalformedJsonException e) {
             log.error("-->MalformedJsonException ={}",e.getMessage());
             this.saveErrorData(data);
+            return false;
         }
     }
 
