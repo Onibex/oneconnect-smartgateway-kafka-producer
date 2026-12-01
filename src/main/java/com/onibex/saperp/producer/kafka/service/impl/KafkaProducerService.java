@@ -9,6 +9,7 @@
 
 package com.onibex.saperp.producer.kafka.service.impl;
 
+import com.onibex.saperp.producer.app.rest.controller.actuator.MetricsHelper;
 import com.onibex.saperp.producer.kafka.config.KafkaProducerConfig;
 import com.onibex.saperp.producer.kafka.service.IKafkaProducerService;
 import org.apache.kafka.clients.producer.Callback;
@@ -72,6 +73,8 @@ public class KafkaProducerService implements IKafkaProducerService {
             producer.send(record, (metadataResponse, e) -> {
                 if(e != null) {
                     log.info(e.getMessage());
+                    // The request was already counted when the endpoint accepted it.
+                    MetricsHelper.addError();
                 }
             });
     }
@@ -83,6 +86,8 @@ public class KafkaProducerService implements IKafkaProducerService {
         producer.send(record, (metadataResponse, e) -> {
             if(e != null) {
                 log.info(e.getMessage());
+                // The request was already counted when the endpoint accepted it.
+                MetricsHelper.addError();
             }
         });
     }

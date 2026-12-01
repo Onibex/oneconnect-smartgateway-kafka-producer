@@ -11,6 +11,10 @@ package com.onibex.saperp.producer.domain.sap;
 
 
 public interface ISapservice {
-    void saveData(String data);
+    /**
+     * Queues the message for the workspace topic without waiting for Kafka.
+     * @return true if it was queued; false if the JSON was malformed and it went to the error topic.
+     */
+    boolean saveData(String data);
     String saveDataSynchronous(String data);
 }

@@ -52,9 +52,15 @@ public class SapListenerController implements ISapListenerController {
     public void saveData(InputStream data, @RequestHeader(HttpHeaders.AUTHORIZATION) String authorization) throws IOException {
         log.debug("-->Request has been  received, Starting to process");
         String response = null;
+        long startTime = System.currentTimeMillis();
         if (this.securityRestUtils.isAuthorized(authorization, properties.getUser(), properties.getPassword())) {
-            this.service.saveData(new String(data.readAllBytes(), StandardCharsets.UTF_8));
+            byte[] body = data.readAllBytes();
+            // Latency = time to accept the request (read and queue it), Kafka is not awaited.
+            // A malformed JSON goes to the error topic and still answers 201, but counts as an error.
+            boolean queued = this.service.saveData(new String(body, StandardCharsets.UTF_8));
+            MetricsHelper.updateMetric(System.currentTimeMillis()-startTime, queued ? 0 : 1, body.length);
         } else {
+            MetricsHelper.updateMetric(System.currentTimeMillis()-startTime, 1, 0);
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
     }
